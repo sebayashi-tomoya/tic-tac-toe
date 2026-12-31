@@ -18,8 +18,9 @@ internal class StrongCpu : IPlayer
     /// <inheritdoc/>
     public CellState DecidePlacement(Board board)
     {
-        // リーチになっているセルがあれば優先的に埋める
-        var reachCell = board.GetReachCellNum();
+        // 自分のリーチがあれば勝ちを優先し、なければ相手のリーチを阻止する
+        var reachCell = board.GetReachCellNum(this.InputType)
+            ?? board.GetReachCellNum(CellValueType.Circle);
         if (reachCell is not null)
         {
             return new CellState((int)reachCell, this.InputType);

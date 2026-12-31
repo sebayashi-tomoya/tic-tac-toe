@@ -28,7 +28,7 @@ classDiagram
         +WriteBoard()
         +SetState(CellState)
         +CheckWinner(IPlayer) bool
-        +GetReachCellNum() int?
+        +GetReachCellNum(CellValueType) int?
     }
 
     class IPlayer {
