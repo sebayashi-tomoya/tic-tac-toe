@@ -28,7 +28,7 @@ classDiagram
         +WriteBoard()
         +SetState(CellState)
         +CheckWinner(IPlayer) bool
-        +GetReachCellNum() int?
+        +GetReachCellNum(CellValueType) int?
     }
 
     class IPlayer {
@@ -142,7 +142,7 @@ class IPlayer {
   空いているマスを埋めるだけの弱めの CPU の振る舞いを実装<br/>
 
 - **StrongPlayer**<br/>
-  真ん中、四隅、リーチのマスを優先的に埋める強めの CPU の振る舞いを実装<br/>
+  負けにつながるマスを避けながら、リーチ、真ん中、四隅のマスを優先的に埋める強めの CPU の振る舞いを実装<br/>
 
 # シーケンス
 

@@ -124,10 +124,10 @@ internal class Board
     }
 
     /// <summary>
-    /// リーチ判定
+    /// 指定した記号のリーチ判定
     /// </summary>
     /// <returns>リーチなら残り1セルの番号、リーチでなければnull</returns>
-    internal int? GetReachCellNum()
+    internal int? GetReachCellNum(CellValueType valueType)
     {
         foreach (var pattern in this.winPatterns)
         {
@@ -139,11 +139,8 @@ internal class Board
             }
 
             // リーチならセル番号を返す
-            var circle = winCellStates.Where(x => CellValueType.Circle.Equals(x.ValueType));
-            var cross = winCellStates.Where(x => CellValueType.Cross.Equals(x.ValueType));
-
-            var reachCount = BOARD_SIZE - 1;
-            if (circle.Count() == reachCount || cross.Count() == reachCount)
+            var inputtedCells = winCellStates.Where(x => x.ValueType.Equals(valueType));
+            if (inputtedCells.Count() == BOARD_SIZE - 1)
             {
                 var lastOneCell = winCellStates
                     .FirstOrDefault(x => CellValueType.Empty.Equals(x.ValueType));
