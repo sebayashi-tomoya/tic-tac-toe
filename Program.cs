@@ -7,8 +7,16 @@ namespace TicTacToe
         {
             var master = new GameMaster();
             Console.WriteLine("○×ゲームへようこそ！");
-            master.SelectMode();
-            master.Start();
+            try
+            {
+                master.SelectMode();
+                master.Start();
+            }
+            catch (EndOfStreamException)
+            {
+                // 標準入力が閉じられた場合は続行できないため終了する
+                Console.WriteLine("入力が終了したため、ゲームを終了します");
+            }
         }
     }
 }

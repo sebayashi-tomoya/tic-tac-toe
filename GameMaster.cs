@@ -43,13 +43,13 @@ internal class GameMaster
 
         while (true)
         {
-            if (ValidateSelectedInt(Console.ReadLine(), out int intMode))
+            if (ValidateSelectedInt(ConsoleInput.ReadLine(), out int intMode))
             {
                 this.playMode = (PlayMode)intMode;
                 Console.Clear();
                 Console.WriteLine(
                     PlayMode.PVC.Equals(this.playMode) ?
-                    "CPUと対戦します" : "ユーザー同時で対戦します");
+                    "CPUと対戦します" : "ユーザー同士で対戦します");
                 break;
             }
             else
@@ -84,7 +84,7 @@ internal class GameMaster
 
         Console.WriteLine("ゲームを開始します!");
         Console.Write("Enterキーを押して下さい");
-        _ = Console.ReadLine();
+        _ = ConsoleInput.ReadLine();
 
         // 初期盤面の表示
         this.Board.WriteBoard();
@@ -120,7 +120,7 @@ internal class GameMaster
         // 難易度選択
         while (true)
         {
-            if (ValidateSelectedInt(Console.ReadLine(), out int intLevel))
+            if (ValidateSelectedInt(ConsoleInput.ReadLine(), out int intLevel))
             {
                 this.selectedLevel = (CpuLevel)intLevel;
                 var strLevel = CpuLevel.Weak.Equals(this.selectedLevel) ? "初級" : "上級";
@@ -147,7 +147,7 @@ internal class GameMaster
         bool isUserFirst;
         while (true)
         {
-            if (ValidateSelectedInt(Console.ReadLine(), out int intTurn))
+            if (ValidateSelectedInt(ConsoleInput.ReadLine(), out int intTurn))
             {
                 var strTurn = intTurn == 0 ? "先攻" : "後攻";
                 isUserFirst = intTurn == 0;

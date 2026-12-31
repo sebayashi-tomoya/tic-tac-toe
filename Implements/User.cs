@@ -29,14 +29,14 @@ internal class User : IPlayer
             var startNum = board.CellCount - (board.CellCount - 1);
             Console.WriteLine($"{startNum} ~ {board.CellCount} のどこに置きますか？");
 
-            if (ValidateInputCell(Console.ReadLine(), board, out int inputNum))
+            if (ValidateInputCell(ConsoleInput.ReadLine(), board, out int inputNum))
             {
                 return new CellState(inputNum, this.InputType);
             }
             else
             {
                 Console.WriteLine("入力エラーです");
-                Console.WriteLine("半角で0~9を入力してください");
+                Console.WriteLine($"半角で{startNum}~{board.CellCount}を入力してください");
             }
         }
     }
