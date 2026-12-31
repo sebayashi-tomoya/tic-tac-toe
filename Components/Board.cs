@@ -140,6 +140,7 @@ internal class Board
 
             // リーチならセル番号を返す
             var inputtedCells = winCellStates.Where(x => x.ValueType.Equals(valueType));
+            // 残り1セルで一列そろう状態がリーチのため、一辺の長さから1を引いた数と比較する
             if (inputtedCells.Count() == BOARD_SIZE - 1)
             {
                 var lastOneCell = winCellStates
